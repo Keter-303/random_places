@@ -1,0 +1,10 @@
+{% extends 'places/base.html' %}
+
+{% block content %}
+    <h2>{{ place.name }}</h2>
+    <p>{{ place.description }}</p>
+    <p>Тип: {{ place.place_type }}</p>
+    <p>Локація: {% if place.location %}{{ place.location }}{% else %}Секретне місце👀{% endif %}</p>
+    <p>Рейтинг: {{ place.rating }}</p>
+    <p>Створено: {{ place.created_at }}</p>
+{% endblock %}

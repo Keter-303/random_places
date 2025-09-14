@@ -1,0 +1,8 @@
+<li>
+    <h3><a href="{% url 'place_detail' place.id %}">{{ place.name }}</a></h3>
+    <p>{{ place.description|truncatewords:10 }}</p>
+    <p>Тип: {{ place.place_type }}</p>
+    <p>Локація: {% if place.location %}{{ place.location }}{% else %}Секретне місце👀{% endif %}</p>
+    <p>Рейтинг: {{ place.rating }}</p>
+    <p>Створено: {{ place.created_at }}</p>
+</li>

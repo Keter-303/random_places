@@ -1,0 +1,13 @@
+{% extends 'places/base.html' %}
+
+{% block content %}
+    <h2>Мої улюблені місця</h2>
+    <a href="{% url 'add_place' %}" class="button">Додати нове місце</a>
+    <ul>
+        {% for place in places %}
+            {% include 'places/_place_preview.html' %}
+        {% empty %}
+            <p>Ви ще не додали жодного місця.</p>
+        {% endfor %}
+    </ul>
+{% endblock %}

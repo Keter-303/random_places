@@ -1,0 +1,13 @@
+{% extends 'places/base.html' %}
+
+{% block content %}
+    <h2>Ось пропозиція для вас:</h2>
+    {% if place %}
+        <ul>
+            {% include 'places/_place_preview.html' %}
+        </ul>
+    {% else %}
+        <p>У вас ще немає жодного місця. Додайте, щоб отримати пропозицію!</p>
+    {% endif %}
+    <a href="{% url 'random_place' %}" class="button">Спробувати ще</a>
+{% endblock %}

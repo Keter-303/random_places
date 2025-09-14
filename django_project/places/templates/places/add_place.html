@@ -1,0 +1,10 @@
+{% extends 'places/base.html' %}
+
+{% block content %}
+    <h2>Додати нове місце</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Додати місце</button>
+    </form>
+{% endblock %}
