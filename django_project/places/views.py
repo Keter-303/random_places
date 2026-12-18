@@ -4,8 +4,6 @@ from .models import Place
 from .forms import PlaceForm
 import random
 
-# Create your views here.
-
 def home(request):
     return render(request, 'places/home.html')
 
@@ -34,13 +32,11 @@ def place_detail(request, place_id):
 
 @login_required
 def random_place(request):
-    places = Place.objects.filter(user=request.user)
-    if not places:
-        return render(request, 'places/random_place.html', {'place': None})
-
-    weighted_places = []
-    for place in places:
-        weighted_places.extend([place] * place.rating)
-    
-    random_place = random.choice(weighted_places)
-    return render(request, 'places/random_place.html', {'place': random_place})
+    """A random place: one rated 10 comes up ten times as often as one rated 1."""
+    places = list(Place.objects.filter(user=request.user))
+    place = None
+    if places:
+        # Places saved before the 1-10 limit may hold 0 or less
+        weights = [max(place.rating, 1) for place in places]
+        place = random.choices(places, weights=weights)[0]
+    return render(request, 'places/random_place.html', {'place': place})
